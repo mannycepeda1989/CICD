@@ -31,8 +31,10 @@ jobs:
         if: steps.changed-files.outputs.any_changed == 'true'
         uses: bridgecrewio/checkov-action@master
         env:
-          PRISMA_API_URL: https://api2.prismacloud.io
+          PRISMA_API_URL: https://api.prismacloud.io
         with:
           api-key: ${{ secrets.BC_API_KEY }}
+          support: true
+          hard_fail_on: LOW
           # Instead of scanning the whole repo, pass the comma-separated list of changed files
           file: ${{ steps.changed-files.outputs.all_changed_files }}
